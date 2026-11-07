@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ch.ch11.repository.before.OrderBaseMapper">
+
+    <resultMap id="orderMap" type="com.ch.ch11.entity.OrderBase">
+        <id property="id" column="id"/>
+        <result property="ordernumber" column="ordernumber"/>
+        <result property="bid" column="bid"/>
+        <result property="totalamount" column="totalamount"/>
+        <result property="status" column="status"/>
+        <result property="createtime" column="createtime"/>
+        <result property="receiver" column="receiver"/>
+        <result property="phone" column="phone"/>
+        <result property="address" column="address"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.ch.ch11.entity.OrderBase"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO orderbase
+            (ordernumber, bid, totalamount, status, createtime, receiver, phone, address)
+        VALUES
+            (#{ordernumber}, #{bid}, #{totalamount}, #{status}, #{createtime},
+             #{receiver}, #{phone}, #{address})
+    </insert>
+
+    <select id="findByBid" resultMap="orderMap">
+        SELECT * FROM orderbase WHERE bid = #{bid} ORDER BY createtime DESC, id DESC
+    </select>
+
+    <select id="findByIdAndBid" resultMap="orderMap">
+        SELECT * FROM orderbase WHERE id = #{id} AND bid = #{bid}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE orderbase SET status = #{status}
+        WHERE id = #{id} AND bid = #{bid}
+    </update>
+
+    <delete id="deleteByIdAndBid">
+        DELETE FROM orderbase WHERE id = #{id} AND bid = #{bid}
+    </delete>
+
+</mapper>

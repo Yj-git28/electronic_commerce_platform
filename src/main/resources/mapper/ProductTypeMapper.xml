@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ch.ch11.repository.before.ProductTypeMapper">
+
+    <resultMap id="typeMap" type="com.ch.ch11.entity.ProductType">
+        <id property="id" column="id"/>
+        <result property="typename" column="typename"/>
+        <result property="description" column="description"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="typeMap">
+        SELECT * FROM producttype ORDER BY id
+    </select>
+
+</mapper>

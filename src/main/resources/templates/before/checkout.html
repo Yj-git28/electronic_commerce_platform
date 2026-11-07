@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{before/fragments :: head('确认订单')}"></head>
+<body>
+<div th:replace="~{before/fragments :: header}"></div>
+<div th:replace="~{before/fragments :: message}"></div>
+
+<div class="container">
+    <div class="section-title">确认订单</div>
+
+    <form th:action="@{/before/order/create}" method="post">
+        <!-- 来源标识：购物车结算 -->
+        <input type="hidden" name="cartIds" th:if="${cartIds != null}" th:value="${cartIds}">
+        <!-- 来源标识：直接购买 -->
+        <input type="hidden" name="buyPid" th:if="${buyPid != null}" th:value="${buyPid}">
+        <input type="hidden" name="buyNum" th:if="${buyNum != null}" th:value="${buyNum}">
+
+        <!-- 收货信息 -->
+        <div class="panel">
+            <h3 style="margin-bottom:18px;">收货信息</h3>
+            <div class="form" style="max-width:560px;margin:0;">
+                <div class="form-item">
+                    <label>收货人</label>
+                    <input class="form-control" type="text" name="receiver" required
+                           th:value="${session.user.bname}" placeholder="请输入收货人姓名">
+                </div>
+                <div class="form-item">
+                    <label>联系电话</label>
+                    <input class="form-control" type="text" name="phone" required
+                           th:value="${session.user.bphone}" placeholder="请输入联系电话">
+                </div>
+                <div class="form-item">
+                    <label>收货地址</label>
+                    <input class="form-control" type="text" name="address" required
+                           th:value="${session.user.baddress}" placeholder="请输入详细收货地址">
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品清单 -->
+        <div class="panel">
+            <h3 style="margin-bottom:18px;">商品清单</h3>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th class="text-left">商品</th>
+                    <th style="width:130px;">单价</th>
+                    <th style="width:120px;">数量</th>
+                    <th style="width:130px;">小计</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${carts}">
+                    <td>
+                        <div class="checkout-goods">
+                            <img th:src="${#strings.isEmpty(c.product.image)} ? '/images/placeholder.svg' : c.product.image"
+                                 onerror="this.src='/images/placeholder.svg'" alt="商品图片">
+                            <span th:text="${c.product.name}">商品名称</span>
+                        </div>
+                    </td>
+                    <td>¥<span th:text="${#numbers.formatDecimal(c.product.price, 1, 2)}">0.00</span></td>
+                    <td th:text="${c.num}">1</td>
+                    <td style="color:#ff5000;font-weight:bold;">
+                        ¥<span th:text="${#numbers.formatDecimal(c.subtotal, 1, 2)}">0.00</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="checkout-total">
+                应付总额：<b>¥<span th:text="${#numbers.formatDecimal(totalAmount, 1, 2)}">0.00</span></b>
+            </div>
+            <div style="text-align:right;">
+                <button class="btn btn-primary" type="submit" style="padding:12px 40px;font-size:16px;">
+                    提交订单
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{before/fragments :: footer}"></div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{before/fragments :: head('商城首页')}"></head>
+<body>
+<div th:replace="~{before/fragments :: header}"></div>
+<div th:replace="~{before/fragments :: message}"></div>
+
+<div class="container">
+    <!-- 横幅 -->
+    <div class="banner">
+        <h2>品质好物 尽在电子商城</h2>
+        <p>正品保障 · 极速发货 · 七天无理由退换</p>
+    </div>
+
+    <!-- 热门商品 -->
+    <div class="section-title">热门推荐</div>
+    <div class="product-grid">
+        <th:block th:each="p : ${hotProducts}">
+            <div th:replace="~{before/fragments :: productCard(${p})}"></div>
+        </th:block>
+    </div>
+
+    <!-- 新品上架 -->
+    <div class="section-title">新品上架</div>
+    <div class="product-grid cols-4">
+        <th:block th:each="p : ${newProducts}">
+            <div th:replace="~{before/fragments :: productCard(${p})}"></div>
+        </th:block>
+    </div>
+</div>
+
+<div th:replace="~{before/fragments :: footer}"></div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

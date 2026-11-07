@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 公共 head，参数为页面标题 -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">商城</title>
+    <link rel="stylesheet" th:href="@{/css/mall.css}">
+</head>
+
+<!-- 顶部欢迎条 + 头部（logo、搜索、购物车、用户菜单） -->
+<div th:fragment="header">
+    <div class="topbar">
+        <div class="container">
+            <div>
+                欢迎来到电子商城！
+            </div>
+            <div>
+                <span th:if="${session.user == null}">
+                    <a th:href="@{/before/login}">登录</a>
+                    <a th:href="@{/before/register}">注册</a>
+                </span>
+                <span th:if="${session.user != null}">
+                    你好，<b th:text="${session.user.bname} ?: ${session.user.bemail}">用户</b>
+                    <a th:href="@{/before/order/list}">我的订单</a>
+                    <a th:href="@{/before/user/profile}">个人中心</a>
+                    <a th:href="@{/before/logout}">退出</a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="container">
+            <a class="logo" th:href="@{/before/index}">
+                电子商城<span>EC MALL</span>
+            </a>
+            <form class="search-box" th:action="@{/before/list}" method="get">
+                <input type="text" name="keyword" placeholder="搜索商品名称"
+                       th:value="${keyword}">
+                <button type="submit">搜索</button>
+            </form>
+            <a class="header-cart" th:href="@{/before/cart/list}">我的购物车</a>
+        </div>
+    </div>
+
+    <!-- 分类导航，types 由 BeforeModelAdvice 统一注入 -->
+    <div class="nav-cats">
+        <div class="container">
+            <ul>
+                <li><a th:href="@{/before/index}">首页</a></li>
+                <li th:each="t : ${types}">
+                    <a th:href="@{/before/list(typeid=${t.id})}"
+                       th:text="${t.typename}"
+                       th:classappend="${typeid != null and typeid == t.id} ? 'active'"></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- flash 消息提示 -->
+<div th:fragment="message" th:if="${msg}" class="container" style="margin-top:16px;">
+    <div class="msg-bar" th:text="${msg}">提示</div>
+</div>
+
+<!-- 商品卡片（首页、列表页复用） -->
+<div th:fragment="productCard(p)" class="product-card">
+    <a th:href="@{/before/detail(id=${p.id})}">
+        <img class="product-img"
+             th:src="${#strings.isEmpty(p.image)} ? '/images/placeholder.svg' : p.image"
+             onerror="this.src='/images/placeholder.svg'" alt="商品图片">
+    </a>
+    <div class="product-info">
+        <a class="product-name" th:href="@{/before/detail(id=${p.id})}" th:text="${p.name}">商品名称</a>
+        <div class="product-price">
+            <small>¥</small>
+            <span th:text="${#numbers.formatDecimal(p.price, 1, 2)}">0.00</span>
+        </div>
+        <span class="product-tag" th:if="${p.hot == 1}">热销</span>
+    </div>
+</div>
+
+<!-- 分页条，保留分类与搜索条件 -->
+<div th:fragment="pagination(pageBean, typeid, keyword)" class="pagination">
+    <a th:if="${pageBean.hasPrevious}"
+       th:href="@{/before/list(pageNum=${pageBean.pageNum - 1}, typeid=${typeid}, keyword=${keyword})}">上一页</a>
+    <span th:unless="${pageBean.hasPrevious}" class="disabled">上一页</span>
+
+    <a th:each="n : ${pageBean.navigatePages}"
+       th:href="@{/before/list(pageNum=${n}, typeid=${typeid}, keyword=${keyword})}"
+       th:text="${n}"
+       th:classappend="${n == pageBean.pageNum} ? 'active'"></a>
+
+    <a th:if="${pageBean.hasNext}"
+       th:href="@{/before/list(pageNum=${pageBean.pageNum + 1}, typeid=${typeid}, keyword=${keyword})}">下一页</a>
+    <span th:unless="${pageBean.hasNext}" class="disabled">下一页</span>
+</div>
+
+<!-- 底部 -->
+<div th:fragment="footer" class="footer">
+    <div class="container">
+        <p>电子商城 EC MALL · 电商前台子系统教学案例</p>
+        <p>本系统基于 Spring Boot 3 + Thymeleaf + MyBatis 实现</p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,18 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>前台登录</title>
-</head>
+<head th:replace="~{before/fragments :: head('前台登录')}"></head>
 <body>
-<form th:action="@{/before/login}" method="post">
-    邮箱：<input type="text" name="bemail"><br>
-    密码：<input type="password" name="bpwd"><br>
-    验证码：<input type="text" name="validateCode">
-    <!-- 点击图片刷新验证码，加随机数防止缓存 -->
-    <img th:src="@{/validateCode}" id="mycode" onclick="this.src='@{/validateCode}?'+Math.random()">
-    <br>
-    <input type="submit" value="登录">
-</form>
+<div th:replace="~{before/fragments :: header}"></div>
+<div th:replace="~{before/fragments :: message}"></div>
+
+<div class="auth-wrap">
+    <h2>用户登录</h2>
+    <form th:action="@{/before/login}" method="post">
+        <div class="form-item">
+            <label>邮箱</label>
+            <input class="form-control" type="text" name="bemail" required placeholder="请输入登录邮箱">
+        </div>
+        <div class="form-item">
+            <label>密码</label>
+            <input class="form-control" type="password" name="bpwd" required placeholder="请输入密码">
+        </div>
+        <div class="form-item">
+            <label>验证码</label>
+            <div class="code-row">
+                <input class="form-control" type="text" name="validateCode" required placeholder="请输入验证码">
+                <img th:src="@{/validateCode}" alt="验证码"
+                     th:onclick="|this.src='@{/validateCode}?t='+Math.random()|"
+                     title="点击刷新">
+            </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">登 录</button>
+    </form>
+    <p class="auth-tip">
+        还没有账号？<a th:href="@{/before/register}">立即注册</a>
+    </p>
+    <p class="auth-tip" style="font-size:12px;">测试账号：test@test.com / 123456</p>
+</div>
+
+<div th:replace="~{before/fragments :: footer}"></div>
+<script th:src="@{/js/mall.js}"></script>
 </body>
 </html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{before/fragments :: head('商品详情')}"></head>
+<body>
+<div th:replace="~{before/fragments :: header}"></div>
+<div th:replace="~{before/fragments :: message}"></div>
+
+<div class="container">
+    <div class="crumb">
+        <a th:href="@{/before/index}">首页</a> /
+        <a th:if="${product.type != null}"
+           th:href="@{/before/list(typeid=${product.typeid})}"
+           th:text="${product.type.typename}">分类</a>
+        / <span th:text="${product.name}">商品</span>
+    </div>
+
+    <div class="detail-wrap">
+        <img class="detail-img"
+             th:src="${#strings.isEmpty(product.image)} ? '/images/placeholder.svg' : product.image"
+             onerror="this.src='/images/placeholder.svg'" alt="商品图片">
+
+        <div class="detail-info">
+            <h1 th:text="${product.name}">商品名称</h1>
+
+            <div class="price-box">
+                <span class="now">
+                    <small style="font-size:16px;">¥</small>
+                    <span th:text="${#numbers.formatDecimal(product.price, 1, 2)}">0.00</span>
+                </span>
+            </div>
+
+            <div class="detail-meta">
+                <p>商品分类：
+                    <span th:text="${product.type != null} ? ${product.type.typename} : '未分类'">分类</span>
+                </p>
+                <p>库存数量：<span th:text="${product.stock}">0</span> 件</p>
+            </div>
+
+            <div class="quantity-box">
+                <button type="button" class="qty-btn" data-act="minus">-</button>
+                <input id="buyNum" type="text" value="1"
+                       th:data-max="${product.stock}">
+                <button type="button" class="qty-btn" data-act="plus">+</button>
+            </div>
+
+            <div class="detail-actions">
+                <!-- 加入购物车 -->
+                <form th:action="@{/before/cart/add}" method="post">
+                    <input type="hidden" name="pid" th:value="${product.id}">
+                    <input type="hidden" name="num" id="cartNum" value="1">
+                    <button class="btn" type="submit"
+                            onclick="document.getElementById('cartNum').value=document.getElementById('buyNum').value">
+                        加入购物车
+                    </button>
+                </form>
+                <!-- 立即购买 -->
+                <button class="btn btn-primary" type="button"
+                        th:onclick="|location.href='@{/before/order/checkout(buyPid=${product.id})}&buyNum='+document.getElementById('buyNum').value|">
+                    立即购买
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+        <div class="section-title" style="margin-top:0;">商品描述</div>
+        <p style="line-height:28px;color:#555;" th:text="${product.description}">商品描述</p>
+    </div>
+</div>
+
+<div th:replace="~{before/fragments :: footer}"></div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

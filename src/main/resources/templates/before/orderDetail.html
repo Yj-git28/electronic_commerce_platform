@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{before/fragments :: head('订单详情')}"></head>
+<body>
+<div th:replace="~{before/fragments :: header}"></div>
+<div th:replace="~{before/fragments :: message}"></div>
+
+<div class="container">
+    <div class="crumb">
+        <a th:href="@{/before/order/list}">我的订单</a> / 订单详情
+    </div>
+
+    <!-- 订单状态概览 -->
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+            <h3 style="margin-bottom:10px;">
+                <span class="status-tag" th:classappend="'status-' + ${order.status}"
+                      th:text="${order.status == 0} ? '待发货' : (${order.status == 1} ? '已发货'
+                              : (${order.status == 2} ? '已完成' : '已取消'))">状态</span>
+            </h3>
+            <p style="color:#888;line-height:26px;">
+                订单号：<span th:text="${order.ordernumber}">订单号</span><br>
+                下单时间：
+                <span th:text="${#temporals.format(order.createtime, 'yyyy-MM-dd HH:mm:ss')}">时间</span>
+            </p>
+        </div>
+        <div>
+            <a th:if="${order.status == 0}" class="btn btn-plain"
+               th:href="@{/before/order/cancel(id=${order.id})}"
+               onclick="return confirm('确定取消该订单吗？')">取消订单</a>
+            <a th:if="${order.status == 1}" class="btn btn-primary"
+               th:href="@{/before/order/confirm(id=${order.id})}"
+               onclick="return confirm('确认已收到商品吗？')">确认收货</a>
+            <a th:if="${order.status == 2 or order.status == 3}" class="btn btn-danger"
+               th:href="@{/before/order/delete(id=${order.id})}"
+               onclick="return confirm('确定删除该订单吗？')">删除订单</a>
+        </div>
+    </div>
+
+    <!-- 收货信息 -->
+    <div class="panel">
+        <h3 style="margin-bottom:14px;">收货信息</h3>
+        <p style="line-height:28px;color:#555;">
+            收货人：<span th:text="${order.receiver}">收货人</span><br>
+            联系电话：<span th:text="${order.phone}">电话</span><br>
+            收货地址：<span th:text="${order.address}">地址</span>
+        </p>
+    </div>
+
+    <!-- 商品明细 -->
+    <div class="panel">
+        <h3 style="margin-bottom:14px;">商品明细</h3>
+        <table class="table">
+            <thead>
+            <tr>
+                <th class="text-left">商品</th>
+                <th style="width:130px;">单价</th>
+                <th style="width:120px;">数量</th>
+                <th style="width:130px;">小计</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="d : ${order.details}">
+                <td>
+                    <div class="checkout-goods">
+                        <img th:src="${#strings.isEmpty(d.image)} ? '/images/placeholder.svg' : d.image"
+                             onerror="this.src='/images/placeholder.svg'" alt="商品图片">
+                        <a th:href="@{/before/detail(id=${d.pid})}" th:text="${d.goodsname}">商品名称</a>
+                    </div>
+                </td>
+                <td>¥<span th:text="${#numbers.formatDecimal(d.price, 1, 2)}">0.00</span></td>
+                <td th:text="${d.num}">1</td>
+                <td style="color:#ff5000;font-weight:bold;">
+                    ¥<span th:text="${#numbers.formatDecimal(d.subtotal, 1, 2)}">0.00</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="checkout-total">
+            订单总额：<b>¥<span th:text="${#numbers.formatDecimal(order.totalamount, 1, 2)}">0.00</span></b>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{before/fragments :: footer}"></div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

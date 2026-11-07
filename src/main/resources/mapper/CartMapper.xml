@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ch.ch11.repository.before.CartMapper">
+
+    <resultMap id="cartMap" type="com.ch.ch11.entity.Cart">
+        <id property="id" column="id"/>
+        <result property="bid" column="bid"/>
+        <result property="pid" column="pid"/>
+        <result property="num" column="num"/>
+        <association property="product" resultMap="productMap"/>
+    </resultMap>
+
+    <!-- 复用 ProductMapper 的结果映射与列定义 -->
+    <resultMap id="productMap" type="com.ch.ch11.entity.Product">
+        <id property="id" column="p_id"/>
+        <result property="name" column="p_name"/>
+        <result property="price" column="p_price"/>
+        <result property="stock" column="p_stock"/>
+        <result property="image" column="p_image"/>
+        <result property="description" column="p_description"/>
+        <result property="typeid" column="p_typeid"/>
+        <result property="hot" column="p_hot"/>
+        <result property="status" column="p_status"/>
+        <result property="createdate" column="p_createdate"/>
+        <association property="type" javaType="com.ch.ch11.entity.ProductType">
+            <id property="id" column="t_id"/>
+            <result property="typename" column="t_typename"/>
+            <result property="description" column="t_description"/>
+        </association>
+    </resultMap>
+
+    <sql id="cartColumns">
+        c.id, c.bid, c.pid, c.num,
+        p.id AS p_id, p.name AS p_name, p.price AS p_price, p.stock AS p_stock,
+        p.image AS p_image, p.description AS p_description, p.typeid AS p_typeid,
+        p.hot AS p_hot, p.status AS p_status, p.createdate AS p_createdate,
+        t.id AS t_id, t.typename AS t_typename, t.description AS t_description
+    </sql>
+
+    <select id="findByBid" resultMap="cartMap">
+        SELECT <include refid="cartColumns"/>
+        FROM cart c
+        LEFT JOIN product p ON c.pid = p.id
+        LEFT JOIN producttype t ON p.typeid = t.id
+        WHERE c.bid = #{bid}
+        ORDER BY c.id DESC
+    </select>
+
+    <select id="findByBidAndPid" resultMap="cartMap">
+        SELECT <include refid="cartColumns"/>
+        FROM cart c
+        LEFT JOIN product p ON c.pid = p.id
+        LEFT JOIN producttype t ON p.typeid = t.id
+        WHERE c.bid = #{bid} AND c.pid = #{pid}
+    </select>
+
+    <select id="findByIds" resultMap="cartMap">
+        SELECT <include refid="cartColumns"/>
+        FROM cart c
+        LEFT JOIN product p ON c.pid = p.id
+        LEFT JOIN producttype t ON p.typeid = t.id
+        WHERE c.bid = #{bid}
+        AND c.id IN
+        <foreach collection="ids" item="cid" open="(" separator="," close=")">
+            #{cid}
+        </foreach>
+        ORDER BY c.id DESC
+    </select>
+
+    <select id="findByIdAndBid" resultMap="cartMap">
+        SELECT <include refid="cartColumns"/>
+        FROM cart c
+        LEFT JOIN product p ON c.pid = p.id
+        LEFT JOIN producttype t ON p.typeid = t.id
+        WHERE c.id = #{id} AND c.bid = #{bid}
+    </select>
+
+    <insert id="insert" parameterType="com.ch.ch11.entity.Cart"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cart (bid, pid, num) VALUES (#{bid}, #{pid}, #{num})
+    </insert>
+
+    <update id="addNum">
+        UPDATE cart SET num = num + #{num} WHERE id = #{id}
+    </update>
+
+    <update id="updateNum">
+        UPDATE cart SET num = #{num} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteByIdAndBid">
+        DELETE FROM cart WHERE id = #{id} AND bid = #{bid}
+    </delete>
+
+    <delete id="deleteByIds">
+        DELETE FROM cart
+        WHERE bid = #{bid}
+        AND id IN
+        <foreach collection="ids" item="cid" open="(" separator="," close=")">
+            #{cid}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByBid">
+        DELETE FROM cart WHERE bid = #{bid}
+    </delete>
+
+</mapper>

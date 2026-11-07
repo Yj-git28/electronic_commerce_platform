@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{before/fragments :: head('我的购物车')}"></head>
+<body>
+<div th:replace="~{before/fragments :: header}"></div>
+<div th:replace="~{before/fragments :: message}"></div>
+
+<div class="container">
+    <div class="section-title">我的购物车</div>
+
+    <!-- 购物车为空 -->
+    <div th:if="${#lists.isEmpty(carts)}" class="empty">
+        <p>购物车还是空的，快去挑选心仪的商品吧</p>
+        <a class="btn btn-primary" th:href="@{/before/index}">去逛逛</a>
+    </div>
+
+    <!-- 购物车列表 -->
+    <th:block th:if="${!#lists.isEmpty(carts)}">
+        <table class="table">
+            <thead>
+            <tr>
+                <th style="width:50px;"><input type="checkbox" id="checkAll"></th>
+                <th class="text-left">商品信息</th>
+                <th style="width:130px;">单价</th>
+                <th style="width:150px;">数量</th>
+                <th style="width:130px;">小计</th>
+                <th style="width:100px;">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${carts}">
+                <td>
+                    <input type="checkbox" class="cart-check"
+                           th:value="${c.id}"
+                           th:data-subtotal="${c.subtotal}">
+                </td>
+                <td>
+                    <div class="cart-goods">
+                        <img th:src="${#strings.isEmpty(c.product.image)} ? '/images/placeholder.svg' : c.product.image"
+                             onerror="this.src='/images/placeholder.svg'" alt="商品图片">
+                        <a th:href="@{/before/detail(id=${c.pid})}" th:text="${c.product.name}">商品名称</a>
+                    </div>
+                </td>
+                <td style="color:#ff5000;">
+                    ¥<span th:text="${#numbers.formatDecimal(c.product.price, 1, 2)}">0.00</span>
+                </td>
+                <td>
+                    <!-- 数量修改隐藏表单 -->
+                    <form th:id="|qtyForm_${c.id}|" th:action="@{/before/cart/update}"
+                          method="post" style="display:none;">
+                        <input type="hidden" name="id" th:value="${c.id}">
+                        <input type="hidden" name="num" th:value="${c.num}">
+                    </form>
+                    <div class="qty-inline" th:data-form="|qtyForm_${c.id}|">
+                        <button type="button" class="qty-btn" data-act="minus">-</button>
+                        <input type="text" th:value="${c.num}" th:data-max="${c.product.stock}">
+                        <button type="button" class="qty-btn" data-act="plus">+</button>
+                    </div>
+                </td>
+                <td style="color:#ff5000;font-weight:bold;">
+                    ¥<span th:text="${#numbers.formatDecimal(c.subtotal, 1, 2)}">0.00</span>
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-danger"
+                       th:href="@{/before/cart/delete(id=${c.id})}"
+                       onclick="return confirm('确定删除该商品吗？')">删除</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                已选 <b id="selectedCount" style="font-size:16px;">0</b> 件商品，
+                合计（不含运费）：
+                <b>¥<span id="selectedTotal">0.00</span></b>
+            </div>
+            <a id="settleBtn" class="btn btn-plain" href="javascript:void(0)">去结算</a>
+        </div>
+    </th:block>
+</div>
+
+<div th:replace="~{before/fragments :: footer}"></div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

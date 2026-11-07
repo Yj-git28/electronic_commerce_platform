@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ch.ch11.repository.before.OrderDetailMapper">
+
+    <resultMap id="detailMap" type="com.ch.ch11.entity.OrderDetail">
+        <id property="id" column="id"/>
+        <result property="orderid" column="orderid"/>
+        <result property="pid" column="pid"/>
+        <result property="goodsname" column="goodsname"/>
+        <result property="price" column="price"/>
+        <result property="num" column="num"/>
+        <result property="image" column="image"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.ch.ch11.entity.OrderDetail"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO orderdetail (orderid, pid, goodsname, price, num, image)
+        VALUES (#{orderid}, #{pid}, #{goodsname}, #{price}, #{num}, #{image})
+    </insert>
+
+    <select id="findByOrderId" resultMap="detailMap">
+        SELECT * FROM orderdetail WHERE orderid = #{orderid} ORDER BY id
+    </select>
+
+    <delete id="deleteByOrderId">
+        DELETE FROM orderdetail WHERE orderid = #{orderid}
+    </delete>
+
+</mapper>

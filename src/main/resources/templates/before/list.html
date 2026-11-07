@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{before/fragments :: head('商品列表')}"></head>
+<body>
+<div th:replace="~{before/fragments :: header}"></div>
+<div th:replace="~{before/fragments :: message}"></div>
+
+<div class="container">
+    <div class="crumb">
+        <a th:href="@{/before/index}">首页</a> /
+        <span th:if="${typeid != null}"
+              th:text="${currentTypeName} ?: '全部商品'">分类</span>
+        <span th:if="${typeid == null and #strings.isEmpty(keyword)}">全部商品</span>
+        <span th:if="${!#strings.isEmpty(keyword)}" th:text="|搜索“${keyword}”|">搜索</span>
+    </div>
+
+    <!-- 有结果：商品网格 -->
+    <div th:if="${pageBean.total > 0}" class="product-grid cols-4">
+        <th:block th:each="p : ${pageBean.list}">
+            <div th:replace="~{before/fragments :: productCard(${p})}"></div>
+        </th:block>
+    </div>
+
+    <!-- 无结果：空状态 -->
+    <div th:if="${pageBean.total == 0}" class="empty">
+        <p>没有找到符合条件的商品</p>
+        <a class="btn btn-primary" th:href="@{/before/index}">返回首页</a>
+    </div>
+
+    <div th:if="${pageBean.total > 0}"
+         th:replace="~{before/fragments :: pagination(${pageBean}, ${typeid}, ${keyword})}"></div>
+</div>
+
+<div th:replace="~{before/fragments :: footer}"></div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>
