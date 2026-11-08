@@ -32,7 +32,7 @@
         <div class="order-body">
             <th:block th:each="d : ${o.details}">
                 <div style="text-align:center;">
-                    <img th:src="${#strings.isEmpty(d.image)} ? '/images/placeholder.svg' : d.image"
+                    <img th:src="${#strings.isEmpty(d.image) ? '/images/placeholder.svg' : d.image}"
                          onerror="this.src='/images/placeholder.svg'" alt="商品图片">
                     <p style="font-size:12px;color:#888;margin-top:6px;width:90px;
                               overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"

@@ -1,0 +1,34 @@
+﻿start 2026-11-08T11:18:26.1959171+08:00
+id=1 label=Smartphone color=ff5000 OK size=1964 attempt=1
+id=2 label=Earbuds color=ff5000 OK size=5344 attempt=1
+id=3 label=Smartwatch color=ff5000 OK size=5655 attempt=1
+id=4 label=Power Bank color=ff5000 OK size=591 attempt=1
+id=5 attempt=1 retry resp=000|0
+id=5 label=Laptop color=2b7de9 OK size=3333 attempt=2
+id=6 label=Tablet color=2b7de9 OK size=5529 attempt=1
+id=7 attempt=1 retry resp=000|0
+id=7 label=Keyboard color=2b7de9 OK size=6223 attempt=2
+id=8 attempt=1 retry resp=000|0
+id=8 attempt=2 retry resp=000|0
+id=8 attempt=3 retry resp=000|0
+id=8 FAILED label=Mouse
+id=9 label=Refrigerator color=12a594 OK size=6142 attempt=1
+id=10 attempt=1 retry resp=000|0
+id=10 attempt=2 retry resp=000|0
+id=10 attempt=3 retry resp=000|0
+id=10 FAILED label=Washing Machine
+id=11 label=Air Conditioner color=12a594 OK size=5608 attempt=1
+id=12 attempt=1 retry resp=000|0
+id=12 attempt=2 retry resp=000|0
+id=12 label=Vacuum Cleaner color=12a594 OK size=5468 attempt=3
+id=13 attempt=1 retry resp=000|0
+id=13 label=Hoodie color=c8823a OK size=5781 attempt=2
+id=14 label=Sneakers color=c8823a OK size=4690 attempt=1
+id=15 label=Backpack color=c8823a OK size=6355 attempt=1
+id=16 label=Denim Jacket color=c8823a OK size=5408 attempt=1
+id=17 label=Nuts Gift Box color=5aa832 OK size=5627 attempt=1
+id=18 label=Green Grapes color=5aa832 OK size=5950 attempt=1
+id=19 attempt=1 retry resp=000|0
+id=19 label=Coffee color=5aa832 OK size=4696 attempt=2
+id=20 label=Bread color=5aa832 OK size=6355 attempt=1
+end ok=18 fail=2 2026-11-08T11:27:22.7706767+08:00

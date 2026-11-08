@@ -70,7 +70,7 @@
 <div th:fragment="productCard(p)" class="product-card">
     <a th:href="@{/before/detail(id=${p.id})}">
         <img class="product-img"
-             th:src="${#strings.isEmpty(p.image)} ? '/images/placeholder.svg' : p.image"
+             th:src="${#strings.isEmpty(p.image) ? '/images/placeholder.svg' : p.image}"
              onerror="this.src='/images/placeholder.svg'" alt="商品图片">
     </a>
     <div class="product-info">

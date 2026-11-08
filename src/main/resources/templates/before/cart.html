@@ -36,7 +36,7 @@
                 </td>
                 <td>
                     <div class="cart-goods">
-                        <img th:src="${#strings.isEmpty(c.product.image)} ? '/images/placeholder.svg' : c.product.image"
+                        <img th:src="${#strings.isEmpty(c.product.image) ? '/images/placeholder.svg' : c.product.image}"
                              onerror="this.src='/images/placeholder.svg'" alt="商品图片">
                         <a th:href="@{/before/detail(id=${c.pid})}" th:text="${c.product.name}">商品名称</a>
                     </div>

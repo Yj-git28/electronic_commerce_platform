@@ -1,6 +1,8 @@
 # application.yml
 server:
   port: 8080
+  servlet:
+    context-path: /ch11
 
 spring:
   # 数据库

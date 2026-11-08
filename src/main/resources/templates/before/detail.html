@@ -16,7 +16,7 @@
 
     <div class="detail-wrap">
         <img class="detail-img"
-             th:src="${#strings.isEmpty(product.image)} ? '/images/placeholder.svg' : product.image"
+             th:src="${#strings.isEmpty(product.image) ? '/images/placeholder.svg' : product.image}"
              onerror="this.src='/images/placeholder.svg'" alt="商品图片">
 
         <div class="detail-info">

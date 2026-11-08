@@ -53,7 +53,7 @@
                 <tr th:each="c : ${carts}">
                     <td>
                         <div class="checkout-goods">
-                            <img th:src="${#strings.isEmpty(c.product.image)} ? '/images/placeholder.svg' : c.product.image"
+                            <img th:src="${#strings.isEmpty(c.product.image) ? '/images/placeholder.svg' : c.product.image}"
                                  onerror="this.src='/images/placeholder.svg'" alt="商品图片">
                             <span th:text="${c.product.name}">商品名称</span>
                         </div>

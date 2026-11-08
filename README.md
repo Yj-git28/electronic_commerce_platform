@@ -53,7 +53,11 @@ source D:/IdeaProjects/electronic_commerce_platform/sql/electron_db.sql
 mvn spring-boot:run
 ```
 
-启动成功后访问：<http://localhost:8080/> （根路径自动 302 到 `/before/index`）
+启动成功后访问商城首页：<http://localhost:8080/ch11>
+
+应用已配置上下文路径 `server.servlet.context-path=/ch11`，访问 `/ch11` 会自动 302 到
+`/ch11/before/index`；登录页地址为 <http://localhost:8080/ch11/before/login>。
+（如需去掉前缀，删除 `application.yml` 中的 `context-path` 配置即可。）
 
 ## 测试账号
 

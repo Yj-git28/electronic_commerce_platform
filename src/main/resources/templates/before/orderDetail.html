@@ -63,7 +63,7 @@
             <tr th:each="d : ${order.details}">
                 <td>
                     <div class="checkout-goods">
-                        <img th:src="${#strings.isEmpty(d.image)} ? '/images/placeholder.svg' : d.image"
+                        <img th:src="${#strings.isEmpty(d.image) ? '/images/placeholder.svg' : d.image}"
                              onerror="this.src='/images/placeholder.svg'" alt="商品图片">
                         <a th:href="@{/before/detail(id=${d.pid})}" th:text="${d.goodsname}">商品名称</a>
                     </div>
