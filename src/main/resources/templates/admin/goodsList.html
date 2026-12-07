@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('商品管理')}"></head>
+<body class="admin-body">
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar('goods')}"></div>
+
+    <div class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar('商品管理')}"></div>
+
+        <div class="admin-content">
+            <div th:replace="~{admin/fragments :: message}"></div>
+
+            <div class="toolbar">
+                <form class="filter-form" th:action="@{/admin/goods/list}" method="get">
+                    <input class="form-control" type="text" name="keyword"
+                           placeholder="按商品名称搜索" th:value="${keyword}">
+                    <select class="form-control" name="typeid">
+                        <option value="">全部类型</option>
+                        <option th:each="t : ${types}" th:value="${t.id}"
+                                th:text="${t.typename}"
+                                th:selected="${typeid != null and typeid == t.id}">类型</option>
+                    </select>
+                    <button class="btn btn-primary" type="submit">查询</button>
+                    <a class="btn btn-plain" th:href="@{/admin/goods/list}">重置</a>
+                </form>
+                <a class="btn btn-primary" th:href="@{/admin/goods/add}">添加商品</a>
+            </div>
+
+            <div class="admin-panel table-panel">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th style="width:7%;">编号</th>
+                        <th class="text-left" style="width:24%;">商品</th>
+                        <th style="width:11%;">类型</th>
+                        <th style="width:11%;">价格</th>
+                        <th style="width:7%;">库存</th>
+                        <th style="width:9%;">热门</th>
+                        <th style="width:9%;">状态</th>
+                        <th style="width:22%;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${pageBean.list}">
+                        <td th:text="${p.id}">1</td>
+                        <td>
+                            <div class="goods-cell">
+                                <img th:src="${#strings.isEmpty(p.image)} ? @{/images/placeholder.svg} : ${p.image}"
+                                     th:onerror="|this.src='@{/images/placeholder.svg}'|"
+                                     alt="商品图片">
+                                <span class="goods-name" th:text="${p.name}">商品名称</span>
+                            </div>
+                        </td>
+                        <td th:text="${p.type != null} ? ${p.type.typename} : '未分类'">类型</td>
+                        <td class="price">
+                            ¥<span th:text="${#numbers.formatDecimal(p.price, 1, 2)}">0.00</span>
+                        </td>
+                        <td th:text="${p.stock}">0</td>
+                        <td>
+                            <span class="badge badge-hot" th:if="${p.hot == 1}">热门</span>
+                            <span class="badge badge-off" th:if="${p.hot != 1}">普通</span>
+                        </td>
+                        <td>
+                            <span class="badge badge-on" th:if="${p.status == 1}">上架</span>
+                            <span class="badge badge-off" th:if="${p.status != 1}">下架</span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-sm btn-plain"
+                                   th:href="@{/admin/goods/edit(id=${p.id})}">修改</a>
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/admin/goods/delete(id=${p.id})}"
+                                   onclick="return confirm('确定删除该商品吗？')">删除</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${pageBean.total == 0}" class="empty-row">
+                        <td colspan="8">没有符合条件的商品</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" th:if="${pageBean.total > 0}">
+                <a th:if="${pageBean.hasPrevious}"
+                   th:href="@{/admin/goods/list(page=${pageBean.pageNum - 1}, keyword=${keyword}, typeid=${typeid})}">上一页</a>
+                <span th:unless="${pageBean.hasPrevious}" class="disabled">上一页</span>
+
+                <a th:each="n : ${pageBean.navigatePages}"
+                   th:href="@{/admin/goods/list(page=${n}, keyword=${keyword}, typeid=${typeid})}"
+                   th:text="${n}"
+                   th:classappend="${n == pageBean.pageNum} ? 'active'"></a>
+
+                <a th:if="${pageBean.hasNext}"
+                   th:href="@{/admin/goods/list(page=${pageBean.pageNum + 1}, keyword=${keyword}, typeid=${typeid})}">下一页</a>
+                <span th:unless="${pageBean.hasNext}" class="disabled">下一页</span>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

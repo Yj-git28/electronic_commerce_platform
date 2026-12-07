@@ -15,6 +15,12 @@
         <result property="address" column="address"/>
     </resultMap>
 
+    <!-- 后台查询专用映射：额外关联下单用户信息 -->
+    <resultMap id="adminOrderMap" type="com.ch.ch11.entity.OrderBase" extends="orderMap">
+        <result property="buyerEmail" column="b_email"/>
+        <result property="buyerName" column="b_name"/>
+    </resultMap>
+
     <insert id="insert" parameterType="com.ch.ch11.entity.OrderBase"
             useGeneratedKeys="true" keyProperty="id">
         INSERT INTO orderbase
@@ -40,5 +46,52 @@
     <delete id="deleteByIdAndBid">
         DELETE FROM orderbase WHERE id = #{id} AND bid = #{bid}
     </delete>
+
+    <!-- ==================== 后台管理 ==================== -->
+    <sql id="adminConditionSql">
+        <where>
+            <if test="status != null">
+                AND o.status = #{status}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (o.ordernumber LIKE CONCAT('%', #{keyword}, '%')
+                     OR o.receiver LIKE CONCAT('%', #{keyword}, '%')
+                     OR o.phone LIKE CONCAT('%', #{keyword}, '%')
+                     OR b.bemail LIKE CONCAT('%', #{keyword}, '%')
+                     OR b.bname LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </sql>
+
+    <select id="findAdminPage" resultMap="adminOrderMap">
+        SELECT o.*, b.bemail AS b_email, b.bname AS b_name
+        FROM orderbase o
+        LEFT JOIN busertable b ON o.bid = b.bid
+        <include refid="adminConditionSql"/>
+        ORDER BY o.createtime DESC, o.id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countAdmin" resultType="int">
+        SELECT COUNT(*)
+        FROM orderbase o
+        LEFT JOIN busertable b ON o.bid = b.bid
+        <include refid="adminConditionSql"/>
+    </select>
+
+    <select id="findById" resultMap="adminOrderMap">
+        SELECT o.*, b.bemail AS b_email, b.bname AS b_name
+        FROM orderbase o
+        LEFT JOIN busertable b ON o.bid = b.bid
+        WHERE o.id = #{id}
+    </select>
+
+    <update id="updateStatusById">
+        UPDATE orderbase SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="countByBid" resultType="int">
+        SELECT COUNT(*) FROM orderbase WHERE bid = #{bid}
+    </select>
 
 </mapper>

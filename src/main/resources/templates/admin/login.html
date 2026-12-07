@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('后台登录')}"></head>
+<body class="admin-login-body">
+
+<div class="admin-login-wrap">
+    <div class="admin-login-logo">电子商城</div>
+    <div class="admin-login-sub">后台管理子系统</div>
+
+    <div th:if="${msg}" class="msg-bar" th:text="${msg}">提示</div>
+
+    <form th:action="@{/admin/login}" method="post">
+        <div class="form-item">
+            <label>管理员账号</label>
+            <input class="form-control" type="text" name="username" required
+                   placeholder="请输入管理员账号">
+        </div>
+        <div class="form-item">
+            <label>登录密码</label>
+            <input class="form-control" type="password" name="password" required
+                   placeholder="请输入密码">
+        </div>
+        <div class="form-item">
+            <label>验证码</label>
+            <div class="code-row" style="display:flex;gap:10px;">
+                <input class="form-control" type="text" name="validateCode" required
+                       placeholder="请输入验证码">
+                <img th:src="@{/validateCode}" alt="验证码"
+                     style="height:42px;width:110px;border:1px solid #ddd;border-radius:4px;cursor:pointer;"
+                     th:onclick="|this.src='@{/validateCode}?t='+Math.random()|"
+                     title="点击刷新">
+            </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">登 录</button>
+    </form>
+
+    <p class="auth-tip" style="font-size:12px;">
+        初始账号：admin / admin123
+    </p>
+    <p class="auth-tip">
+        <a th:href="@{/before/index}">返回前台商城</a>
+    </p>
+</div>
+
+</body>
+</html>

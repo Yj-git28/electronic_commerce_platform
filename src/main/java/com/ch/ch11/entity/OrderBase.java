@@ -24,4 +24,8 @@ public class OrderBase {
 
     // 订单明细列表
     private List<OrderDetail> details;
+
+    // 后台订单列表展示下单用户（关联 busertable，非表字段）
+    private String buyerEmail;
+    private String buyerName;
 }

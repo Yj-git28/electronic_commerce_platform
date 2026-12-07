@@ -92,4 +92,61 @@
         WHERE id = #{id}
     </update>
 
+    <!-- ==================== 后台管理 ==================== -->
+    <sql id="adminConditionSql">
+        <where>
+            <if test="typeid != null">
+                AND p.typeid = #{typeid}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND p.name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="findAdminPage" resultMap="productMap">
+        SELECT <include refid="baseColumns"/>
+        FROM product p
+        LEFT JOIN producttype t ON p.typeid = t.id
+        <include refid="adminConditionSql"/>
+        ORDER BY p.id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countAdmin" resultType="int">
+        SELECT COUNT(*)
+        FROM product p
+        <include refid="adminConditionSql"/>
+    </select>
+
+    <insert id="insert" parameterType="com.ch.ch11.entity.Product"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product
+            (name, price, stock, image, description, typeid, hot, status, createdate)
+        VALUES
+            (#{name}, #{price}, #{stock}, #{image}, #{description}, #{typeid},
+             #{hot}, #{status}, #{createdate})
+    </insert>
+
+    <update id="update" parameterType="com.ch.ch11.entity.Product">
+        UPDATE product
+        SET name = #{name},
+            price = #{price},
+            stock = #{stock},
+            image = #{image},
+            description = #{description},
+            typeid = #{typeid},
+            hot = #{hot},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM product WHERE id = #{id}
+    </delete>
+
+    <select id="countByTypeid" resultType="int">
+        SELECT COUNT(*) FROM product WHERE typeid = #{typeid}
+    </select>
+
 </mapper>

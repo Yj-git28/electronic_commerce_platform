@@ -39,6 +39,10 @@ public class BusertableService {
      */
     public Busertable login(String bemail, String rawPassword) {
         Busertable user = busertableMapper.findByBemail(bemail);
+        // 后台禁用的账号不允许登录前台
+        if (user != null && user.getBstatus() != null && user.getBstatus() == 0) {
+            return null;
+        }
         if (user != null && user.getBpwd().equals(MD5Util.md5(rawPassword))) {
             return user;
         }

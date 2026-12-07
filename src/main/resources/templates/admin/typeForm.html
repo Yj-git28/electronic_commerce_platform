@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('商品类型编辑')}"></head>
+<body class="admin-body">
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar('type')}"></div>
+
+    <div class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar(${type.id == null ? '新增商品类型' : '修改商品类型'})}"></div>
+
+        <div class="admin-content">
+            <div th:replace="~{admin/fragments :: message}"></div>
+
+            <div class="admin-panel">
+                <form class="admin-form" th:object="${type}"
+                      th:action="${type.id == null} ? @{/admin/type/add} : @{/admin/type/edit}"
+                      method="post">
+                    <input type="hidden" th:if="${type.id != null}" th:field="*{id}">
+
+                    <div class="form-item">
+                        <label>类型名称</label>
+                        <input class="form-control" type="text" th:field="*{typename}"
+                               required placeholder="请输入类型名称">
+                    </div>
+
+                    <div class="form-item">
+                        <label>类型描述</label>
+                        <textarea class="form-control" th:field="*{description}"
+                                  placeholder="请输入类型描述"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">保存</button>
+                        <a class="btn btn-plain" th:href="@{/admin/type/list}">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

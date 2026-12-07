@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('用户管理')}"></head>
+<body class="admin-body">
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar('user')}"></div>
+
+    <div class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar('用户管理')}"></div>
+
+        <div class="admin-content">
+            <div th:replace="~{admin/fragments :: message}"></div>
+
+            <div class="toolbar">
+                <form class="filter-form" th:action="@{/admin/user/list}" method="get">
+                    <input class="form-control" type="text" name="keyword"
+                           style="width:240px;"
+                           placeholder="邮箱 / 昵称 / 电话" th:value="${keyword}">
+                    <button class="btn btn-primary" type="submit">查询</button>
+                    <a class="btn btn-plain" th:href="@{/admin/user/list}">重置</a>
+                </form>
+            </div>
+
+            <div class="admin-panel table-panel">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th style="width:6%;">编号</th>
+                        <th class="text-left" style="width:28%;">邮箱</th>
+                        <th style="width:12%;">昵称</th>
+                        <th style="width:13%;">联系电话</th>
+                        <th style="width:15%;">注册时间</th>
+                        <th style="width:8%;">状态</th>
+                        <th style="width:18%;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u : ${pageBean.list}">
+                        <td th:text="${u.bid}">1</td>
+                        <td class="text-left" th:text="${u.bemail}">邮箱</td>
+                        <td th:text="${u.bname}">昵称</td>
+                        <td th:text="${u.bphone}">电话</td>
+                        <td th:text="${u.bregdate != null} ? ${#temporals.format(u.bregdate, 'yyyy-MM-dd HH:mm')} : '-'">时间</td>
+                        <td>
+                            <span class="badge badge-on" th:if="${u.bstatus == null or u.bstatus == 1}">正常</span>
+                            <span class="badge badge-off" th:if="${u.bstatus != null and u.bstatus == 0}">已禁用</span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <form th:if="${u.bstatus == null or u.bstatus == 1}"
+                                      th:action="@{/admin/user/status}" method="post"
+                                      onsubmit="return confirm('确定禁用该用户吗？禁用后无法登录前台。')">
+                                    <input type="hidden" name="bid" th:value="${u.bid}">
+                                    <input type="hidden" name="bstatus" value="0">
+                                    <button class="btn btn-sm btn-danger" type="submit">禁用</button>
+                                </form>
+                                <form th:if="${u.bstatus != null and u.bstatus == 0}"
+                                      th:action="@{/admin/user/status}" method="post">
+                                    <input type="hidden" name="bid" th:value="${u.bid}">
+                                    <input type="hidden" name="bstatus" value="1">
+                                    <button class="btn btn-sm btn-plain" type="submit">启用</button>
+                                </form>
+                                <form th:action="@{/admin/user/delete}" method="post"
+                                      onsubmit="return confirm('确定删除该用户吗？有订单的用户不能删除。')">
+                                    <input type="hidden" name="bid" th:value="${u.bid}">
+                                    <button class="btn btn-sm btn-danger" type="submit">删除</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${pageBean.total == 0}" class="empty-row">
+                        <td colspan="7">没有符合条件的用户</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" th:if="${pageBean.total > 0}">
+                <a th:if="${pageBean.hasPrevious}"
+                   th:href="@{/admin/user/list(page=${pageBean.pageNum - 1}, keyword=${keyword})}">上一页</a>
+                <span th:unless="${pageBean.hasPrevious}" class="disabled">上一页</span>
+
+                <a th:each="n : ${pageBean.navigatePages}"
+                   th:href="@{/admin/user/list(page=${n}, keyword=${keyword})}"
+                   th:text="${n}"
+                   th:classappend="${n == pageBean.pageNum} ? 'active'"></a>
+
+                <a th:if="${pageBean.hasNext}"
+                   th:href="@{/admin/user/list(page=${pageBean.pageNum + 1}, keyword=${keyword})}">下一页</a>
+                <span th:unless="${pageBean.hasNext}" class="disabled">下一页</span>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

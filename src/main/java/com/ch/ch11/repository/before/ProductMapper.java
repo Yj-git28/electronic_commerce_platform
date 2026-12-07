@@ -39,4 +39,28 @@ public interface ProductMapper {
      * 回补库存（取消订单时使用）
      */
     int addStock(@Param("id") Integer id, @Param("num") Integer num);
+
+    /* ---------------- 后台管理 ---------------- */
+
+    /** 后台分页查询商品（含下架商品） */
+    List<Product> findAdminPage(@Param("keyword") String keyword,
+                                @Param("typeid") Integer typeid,
+                                @Param("offset") int offset,
+                                @Param("size") int size);
+
+    /** 后台按条件统计商品数 */
+    int countAdmin(@Param("keyword") String keyword,
+                   @Param("typeid") Integer typeid);
+
+    /** 新增商品 */
+    int insert(Product product);
+
+    /** 修改商品 */
+    int update(Product product);
+
+    /** 删除商品 */
+    int deleteById(Integer id);
+
+    /** 统计某分类下的商品数（删除分类前校验） */
+    int countByTypeid(Integer typeid);
 }

@@ -10,6 +10,7 @@
         <result property="bname" column="bname"/>
         <result property="bphone" column="bphone"/>
         <result property="baddress" column="baddress"/>
+        <result property="bstatus" column="bstatus"/>
         <result property="bregdate" column="bregdate"/>
     </resultMap>
 
@@ -40,5 +41,38 @@
     <update id="updatePassword">
         UPDATE busertable SET bpwd = #{bpwd} WHERE bid = #{bid}
     </update>
+
+    <!-- ==================== 后台管理 ==================== -->
+    <select id="findAdminPage" resultMap="userMap">
+        SELECT * FROM busertable
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (bemail LIKE CONCAT('%', #{keyword}, '%')
+                     OR bname LIKE CONCAT('%', #{keyword}, '%')
+                     OR bphone LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY bid DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countAdmin" resultType="int">
+        SELECT COUNT(*) FROM busertable
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (bemail LIKE CONCAT('%', #{keyword}, '%')
+                     OR bname LIKE CONCAT('%', #{keyword}, '%')
+                     OR bphone LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <update id="updateStatus">
+        UPDATE busertable SET bstatus = #{bstatus} WHERE bid = #{bid}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM busertable WHERE bid = #{bid}
+    </delete>
 
 </mapper>

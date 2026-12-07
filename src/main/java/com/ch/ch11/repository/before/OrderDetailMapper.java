@@ -17,4 +17,12 @@ public interface OrderDetailMapper {
 
     /** 根据订单编号删除全部明细（删除订单前级联清理） */
     int deleteByOrderId(Integer orderid);
+
+    /* ---------------- 后台统计 ---------------- */
+
+    /** 按月统计销量（已取消订单不计入） */
+    List<com.ch.ch11.entity.SalesStat> salesByMonth();
+
+    /** 按商品类型统计销量（已取消订单不计入） */
+    List<com.ch.ch11.entity.SalesStat> salesByType();
 }

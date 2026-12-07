@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('订单管理')}"></head>
+<body class="admin-body">
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar('order')}"></div>
+
+    <div class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar('订单管理')}"></div>
+
+        <div class="admin-content">
+            <div th:replace="~{admin/fragments :: message}"></div>
+
+            <div class="toolbar">
+                <form class="filter-form" th:action="@{/admin/order/list}" method="get">
+                    <select class="form-control" name="status">
+                        <option value="">全部状态</option>
+                        <option th:value="0" th:selected="${status != null and status == 0}">待发货</option>
+                        <option th:value="1" th:selected="${status != null and status == 1}">已发货</option>
+                        <option th:value="2" th:selected="${status != null and status == 2}">已完成</option>
+                        <option th:value="3" th:selected="${status != null and status == 3}">已取消</option>
+                    </select>
+                    <input class="form-control" type="text" name="keyword"
+                           style="width:280px;"
+                           placeholder="订单号 / 收货人 / 用户邮箱或昵称"
+                           th:value="${keyword}">
+                    <button class="btn btn-primary" type="submit">查询</button>
+                    <a class="btn btn-plain" th:href="@{/admin/order/list}">重置</a>
+                </form>
+            </div>
+
+            <div class="admin-panel table-panel">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th class="text-left" style="width:21%;">订单号</th>
+                        <th style="width:14%;">下单用户</th>
+                        <th style="width:10%;">收货人</th>
+                        <th style="width:11%;">金额</th>
+                        <th style="width:9%;">状态</th>
+                        <th style="width:14%;">下单时间</th>
+                        <th style="width:12%;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="o : ${pageBean.list}">
+                        <td class="text-left" th:text="${o.ordernumber}">订单号</td>
+                        <td th:text="${o.buyerName} ?: ${o.buyerEmail}">用户</td>
+                        <td th:text="${o.receiver}">收货人</td>
+                        <td class="price">
+                            ¥<span th:text="${#numbers.formatDecimal(o.totalamount, 1, 2)}">0.00</span>
+                        </td>
+                        <td>
+                            <span class="status-tag" th:classappend="'status-' + ${o.status}"
+                                  th:text="${o.status == 0} ? '待发货' : (${o.status == 1} ? '已发货'
+                                          : (${o.status == 2} ? '已完成' : '已取消'))">状态</span>
+                        </td>
+                        <td th:text="${#temporals.format(o.createtime, 'yyyy-MM-dd HH:mm')}">时间</td>
+                        <td>
+                            <a class="btn btn-sm btn-plain"
+                               th:href="@{/admin/order/detail(id=${o.id})}">详情</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${pageBean.total == 0}" class="empty-row">
+                        <td colspan="7">没有符合条件的订单</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" th:if="${pageBean.total > 0}">
+                <a th:if="${pageBean.hasPrevious}"
+                   th:href="@{/admin/order/list(page=${pageBean.pageNum - 1}, status=${status}, keyword=${keyword})}">上一页</a>
+                <span th:unless="${pageBean.hasPrevious}" class="disabled">上一页</span>
+
+                <a th:each="n : ${pageBean.navigatePages}"
+                   th:href="@{/admin/order/list(page=${n}, status=${status}, keyword=${keyword})}"
+                   th:text="${n}"
+                   th:classappend="${n == pageBean.pageNum} ? 'active'"></a>
+
+                <a th:if="${pageBean.hasNext}"
+                   th:href="@{/admin/order/list(page=${pageBean.pageNum + 1}, status=${status}, keyword=${keyword})}">下一页</a>
+                <span th:unless="${pageBean.hasNext}" class="disabled">下一页</span>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

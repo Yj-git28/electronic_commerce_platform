@@ -27,4 +27,29 @@
         DELETE FROM orderdetail WHERE orderid = #{orderid}
     </delete>
 
+    <!-- ==================== 后台销量统计 ==================== -->
+    <select id="salesByMonth" resultType="com.ch.ch11.entity.SalesStat">
+        SELECT DATE_FORMAT(o.createtime, '%Y-%m') AS label,
+               COALESCE(SUM(d.num), 0) AS quantity,
+               COALESCE(SUM(d.price * d.num), 0) AS amount
+        FROM orderbase o
+        INNER JOIN orderdetail d ON d.orderid = o.id
+        WHERE o.status &lt;&gt; 3
+        GROUP BY DATE_FORMAT(o.createtime, '%Y-%m')
+        ORDER BY label DESC
+    </select>
+
+    <select id="salesByType" resultType="com.ch.ch11.entity.SalesStat">
+        SELECT COALESCE(t.typename, '未分类') AS label,
+               COALESCE(SUM(d.num), 0) AS quantity,
+               COALESCE(SUM(d.price * d.num), 0) AS amount
+        FROM orderdetail d
+        INNER JOIN orderbase o ON d.orderid = o.id
+        LEFT JOIN product p ON d.pid = p.id
+        LEFT JOIN producttype t ON p.typeid = t.id
+        WHERE o.status &lt;&gt; 3
+        GROUP BY COALESCE(t.typename, '未分类')
+        ORDER BY amount DESC
+    </select>
+
 </mapper>

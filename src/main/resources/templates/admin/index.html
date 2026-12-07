@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('后台首页')}"></head>
+<body class="admin-body">
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar('index')}"></div>
+
+    <div class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar('后台首页')}"></div>
+
+        <div class="admin-content">
+            <div th:replace="~{admin/fragments :: message}"></div>
+
+            <div class="stat-grid cols-5">
+                <div class="stat-card">
+                    <div class="stat-label">商品总数</div>
+                    <div class="stat-value" th:text="${summary.productCount}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">商品类型</div>
+                    <div class="stat-value" th:text="${summary.typeCount}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">注册用户</div>
+                    <div class="stat-value" th:text="${summary.userCount}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">订单数量</div>
+                    <div class="stat-value" th:text="${summary.orderCount}">0</div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-label">累计销售额（不含已取消）</div>
+                    <div class="stat-value">
+                        <small>¥</small>
+                        <span th:text="${#numbers.formatDecimal(summary.totalSales, 1, 2)}">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="toolbar" style="margin-bottom:12px;">
+                    <h3 style="margin:0;">最新订单</h3>
+                    <a class="btn btn-sm btn-plain" th:href="@{/admin/order/list}">查看全部订单</a>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th class="text-left" style="width:20%;">订单号</th>
+                        <th style="width:14%;">下单用户</th>
+                        <th style="width:11%;">金额</th>
+                        <th style="width:9%;">状态</th>
+                        <th style="width:14%;">下单时间</th>
+                        <th style="width:10%;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="o : ${recentOrders}">
+                        <td class="text-left" th:text="${o.ordernumber}">订单号</td>
+                        <td th:text="${o.buyerName} ?: ${o.buyerEmail}">用户</td>
+                        <td class="price">
+                            ¥<span th:text="${#numbers.formatDecimal(o.totalamount, 1, 2)}">0.00</span>
+                        </td>
+                        <td>
+                            <span class="status-tag" th:classappend="'status-' + ${o.status}"
+                                  th:text="${o.status == 0} ? '待发货' : (${o.status == 1} ? '已发货'
+                                          : (${o.status == 2} ? '已完成' : '已取消'))">状态</span>
+                        </td>
+                        <td th:text="${#temporals.format(o.createtime, 'yyyy-MM-dd HH:mm')}">时间</td>
+                        <td>
+                            <a class="btn btn-sm btn-plain"
+                               th:href="@{/admin/order/detail(id=${o.id})}">详情</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentOrders)}" class="empty-row">
+                        <td colspan="6">暂无订单</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

@@ -15,5 +15,6 @@ public class Busertable {
     private String bname;         // 昵称
     private String bphone;        // 联系电话
     private String baddress;      // 默认收货地址
+    private Integer bstatus;      // 账号状态：1正常 0禁用
     private LocalDateTime bregdate; // 注册时间
 }

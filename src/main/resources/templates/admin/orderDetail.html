@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('订单详情')}"></head>
+<body class="admin-body">
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar('order')}"></div>
+
+    <div class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar('订单详情')}"></div>
+
+        <div class="admin-content">
+            <div th:replace="~{admin/fragments :: message}"></div>
+
+            <div class="admin-panel" style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                    <h3 style="margin-bottom:10px;">
+                        <span class="status-tag" th:classappend="'status-' + ${order.status}"
+                              th:text="${order.status == 0} ? '待发货' : (${order.status == 1} ? '已发货'
+                                      : (${order.status == 2} ? '已完成' : '已取消'))">状态</span>
+                    </h3>
+                    <p style="color:#888;line-height:26px;">
+                        订单号：<span th:text="${order.ordernumber}">订单号</span><br>
+                        下单时间：
+                        <span th:text="${#temporals.format(order.createtime, 'yyyy-MM-dd HH:mm:ss')}">时间</span>
+                    </p>
+                </div>
+                <div>
+                    <a class="btn btn-plain" th:href="@{/admin/order/list}">返回列表</a>
+                    <form th:if="${order.status == 0}" th:action="@{/admin/order/ship}" method="post"
+                          style="display:inline;"
+                          onsubmit="return confirm('确认将该订单标记为已发货吗？')">
+                        <input type="hidden" name="id" th:value="${order.id}">
+                        <button class="btn btn-primary" type="submit">发货</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <h3>下单用户与收货信息</h3>
+                <p style="line-height:28px;color:#555;">
+                    下单用户：
+                    <span th:text="${order.buyerName} ?: ${order.buyerEmail}">用户</span>
+                    <span th:if="${order.buyerEmail != null and order.buyerName != null}"
+                          th:text="|（${order.buyerEmail}）|">邮箱</span><br>
+                    收货人：<span th:text="${order.receiver}">收货人</span><br>
+                    联系电话：<span th:text="${order.phone}">电话</span><br>
+                    收货地址：<span th:text="${order.address}">地址</span>
+                </p>
+            </div>
+
+            <div class="admin-panel">
+                <h3>商品明细</h3>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th class="text-left">商品</th>
+                        <th style="width:130px;">单价</th>
+                        <th style="width:100px;">数量</th>
+                        <th style="width:130px;">小计</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="d : ${order.details}">
+                        <td>
+                            <div class="goods-cell">
+                                <img th:src="${#strings.isEmpty(d.image)} ? @{/images/placeholder.svg} : ${d.image}"
+                                     th:onerror="|this.src='@{/images/placeholder.svg}'|"
+                                     alt="商品图片">
+                                <span th:text="${d.goodsname}">商品名称</span>
+                            </div>
+                        </td>
+                        <td>¥<span th:text="${#numbers.formatDecimal(d.price, 1, 2)}">0.00</span></td>
+                        <td th:text="${d.num}">1</td>
+                        <td class="price">
+                            ¥<span th:text="${#numbers.formatDecimal(d.subtotal, 1, 2)}">0.00</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="checkout-total">
+                    订单总额：<b>¥<span th:text="${#numbers.formatDecimal(order.totalamount, 1, 2)}">0.00</span></b>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

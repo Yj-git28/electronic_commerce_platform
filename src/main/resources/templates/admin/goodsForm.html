@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('商品编辑')}"></head>
+<body class="admin-body">
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar('goods')}"></div>
+
+    <div class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar(${product.id == null ? '添加商品' : '修改商品'})}"></div>
+
+        <div class="admin-content">
+            <div th:replace="~{admin/fragments :: message}"></div>
+
+            <div class="admin-panel">
+                <form class="admin-form" th:object="${product}"
+                      th:action="${product.id == null} ? @{/admin/goods/add} : @{/admin/goods/edit}"
+                      method="post">
+                    <input type="hidden" th:if="${product.id != null}" th:field="*{id}">
+
+                    <div class="form-item">
+                        <label>商品名称</label>
+                        <input class="form-control" type="text" th:field="*{name}"
+                               required placeholder="请输入商品名称">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label>销售价格（元）</label>
+                            <input class="form-control" type="number" step="0.01" min="0"
+                                   th:field="*{price}" required placeholder="0.00">
+                        </div>
+                        <div class="form-item">
+                            <label>库存数量</label>
+                            <input class="form-control" type="number" min="0"
+                                   th:field="*{stock}" required placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label>商品类型</label>
+                            <select class="form-control" th:field="*{typeid}" required>
+                                <option value="">请选择类型</option>
+                                <option th:each="t : ${types}" th:value="${t.id}"
+                                        th:text="${t.typename}">类型</option>
+                            </select>
+                        </div>
+                        <div class="form-item">
+                            <label>是否热门</label>
+                            <select class="form-control" th:field="*{hot}">
+                                <option th:value="1">热门</option>
+                                <option th:value="0">普通</option>
+                            </select>
+                        </div>
+                        <div class="form-item">
+                            <label>上架状态</label>
+                            <select class="form-control" th:field="*{status}">
+                                <option th:value="1">上架</option>
+                                <option th:value="0">下架</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-item">
+                        <label>商品图片地址</label>
+                        <input class="form-control" type="text" th:field="*{image}"
+                               placeholder="可填写在线图片 URL，留空使用占位图">
+                        <p class="form-tip">沿用现有商品的图片存储方式，填写可访问的图片 URL。</p>
+                    </div>
+
+                    <div class="form-item" th:if="${!#strings.isEmpty(product.image)}">
+                        <label>图片预览</label>
+                        <img th:src="${product.image}" alt="商品图片"
+                             th:onerror="|this.src='@{/images/placeholder.svg}'|"
+                             style="width:160px;height:160px;object-fit:cover;border-radius:8px;background:#f7f7f7;">
+                    </div>
+
+                    <div class="form-item">
+                        <label>商品描述</label>
+                        <textarea class="form-control" th:field="*{description}"
+                                  placeholder="请输入商品描述"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">保存</button>
+                        <a class="btn btn-plain" th:href="@{/admin/goods/list}">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/mall.js}"></script>
+</body>
+</html>

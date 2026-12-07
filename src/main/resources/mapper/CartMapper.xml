@@ -106,4 +106,8 @@
         DELETE FROM cart WHERE bid = #{bid}
     </delete>
 
+    <select id="countByPid" resultType="int">
+        SELECT COUNT(*) FROM cart WHERE pid = #{pid}
+    </select>
+
 </mapper>

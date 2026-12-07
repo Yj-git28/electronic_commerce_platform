@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 公共 head -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">后台管理</title>
+    <link rel="stylesheet" th:href="@{/css/mall.css}">
+</head>
+
+<!-- 左侧菜单，active 为当前菜单标识 -->
+<div th:fragment="sidebar(active)">
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            电子商城
+            <span>ADMIN CONSOLE</span>
+        </div>
+        <nav class="admin-nav">
+            <div class="nav-group">概览</div>
+            <a th:href="@{/admin/index}"
+               th:classappend="${active == 'index'} ? 'active'">后台首页</a>
+
+            <div class="nav-group">商品</div>
+            <a th:href="@{/admin/goods/list}"
+               th:classappend="${active == 'goods'} ? 'active'">商品管理</a>
+            <a th:href="@{/admin/type/list}"
+               th:classappend="${active == 'type'} ? 'active'">商品类型</a>
+
+            <div class="nav-group">交易</div>
+            <a th:href="@{/admin/order/list}"
+               th:classappend="${active == 'order'} ? 'active'">订单管理</a>
+
+            <div class="nav-group">用户与数据</div>
+            <a th:href="@{/admin/user/list}"
+               th:classappend="${active == 'user'} ? 'active'">用户管理</a>
+            <a th:href="@{/admin/stats/sales}"
+               th:classappend="${active == 'stats'} ? 'active'">销量统计</a>
+        </nav>
+        <div class="admin-sidebar-foot">后台管理子系统</div>
+    </aside>
+</div>
+
+<!-- 顶部条 -->
+<div th:fragment="topbar(title)">
+    <header class="admin-topbar">
+        <div class="admin-topbar-inner">
+            <div class="admin-title" th:text="${title}">页面标题</div>
+            <div class="admin-user">
+                管理员：<b th:text="${session.auser.realname} ?: ${session.auser.username}">admin</b>
+                <a th:href="@{/before/index}" target="_blank">前台商城</a>
+                <a th:href="@{/admin/logout}"
+                   onclick="return confirm('确定退出后台吗？')">退出</a>
+            </div>
+        </div>
+    </header>
+</div>
+
+<!-- flash 消息 -->
+<div th:fragment="message" th:if="${msg}" class="msg-bar" th:text="${msg}">提示</div>
+
+</body>
+</html>

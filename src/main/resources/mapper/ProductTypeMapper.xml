@@ -13,4 +13,25 @@
         SELECT * FROM producttype ORDER BY id
     </select>
 
+    <select id="findById" resultMap="typeMap">
+        SELECT * FROM producttype WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.ch.ch11.entity.ProductType"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO producttype (typename, description)
+        VALUES (#{typename}, #{description})
+    </insert>
+
+    <update id="update" parameterType="com.ch.ch11.entity.ProductType">
+        UPDATE producttype
+        SET typename = #{typename},
+            description = #{description}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM producttype WHERE id = #{id}
+    </delete>
+
 </mapper>

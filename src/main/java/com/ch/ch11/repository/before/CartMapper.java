@@ -39,4 +39,7 @@ public interface CartMapper {
 
     /** 清空某用户购物车 */
     int deleteByBid(Integer bid);
+
+    /** 统计某商品在购物车中的记录数（删除商品前校验） */
+    int countByPid(Integer pid);
 }
