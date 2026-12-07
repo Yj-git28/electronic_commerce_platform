@@ -14,6 +14,7 @@
     <artifactId>ch11</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>ch11</name>
+    <!-- 触发 IDEA 重新加载 Maven 依赖 -->
     <description>电商子系统 ch11</description>
 
     <properties>
